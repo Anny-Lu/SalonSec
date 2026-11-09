@@ -86,7 +86,7 @@ def listar():
     if not banco_de_dados:
         print("(vazio)")
 
-        for numero, registro in enumerate(banco_de_dados, 1):
-            print("Análise", numero, "-", "Risco:", registro[0], "-", registro[1], "gatilho(s)")    
-        print("\n" + "*" * 40)
+    for numero, registro in enumerate(banco_de_dados, 1):
+        print("Análise", numero, "-", "Risco:", registro[0], "-", registro[1], "gatilho(s)")    
+    print("\n" + "*" * 40)
     
