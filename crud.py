@@ -89,4 +89,26 @@ def listar():
     for numero, registro in enumerate(banco_de_dados, 1):
         print("Análise", numero, "-", "Risco:", registro[0], "-", registro[1], "gatilho(s)")    
     print("\n" + "*" * 40)
-    
+
+def escolher(mensagem):
+    escolha = input(mensagem)
+if escolha.isdigit() and 1 <= int(escolha) <=
+len(banco_de_dados):
+    return int(escolha)
+    return None 
+
+def atualizar():
+    if not banco_de_dados:
+        print("Lista vazia. Não há análises para atualizar.")
+        return
+    numero = escolher("Número da análise: ")
+    if numero is None:
+        print("Essa análise não existe.")
+        return
+    novo_risco = input("Novo risco (BAIXO, MEDIO, ALTO): ").upper()
+    if novo_risco not in MENSAGENS:
+        print("Risco inválido.")
+        return
+    banco_de_dados[numero - 1][0] = novo_risco
+    print("Análise atualizada com sucesso.")
+    print("\n" + "*" * 40)
