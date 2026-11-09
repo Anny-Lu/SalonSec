@@ -51,11 +51,11 @@ def analisar():
             texto_sem_acento += SEM_ACENTO[posicao]
         else:
             texto_sem_acento += letra
-    texto = texto_sem_acento
+     texto = texto_sem_acento
 
 
-gatilhos = []
-riscos = []
+    gatilhos = []
+    riscos = []
     
     for palavra, risco in PALAVRAS_CHAVE:
         if re.search(r"\b" + re.escape(palavra) + r"\b", texto):
