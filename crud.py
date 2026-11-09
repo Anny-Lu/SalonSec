@@ -79,3 +79,12 @@ riscos = []
     print(MENSAGENS[risco_final])
     banco_de_dados.append([risco_final, len(gatilhos), gatilhos])
     print("\n" + "*" * 40)
+
+def listar():
+    print("Histórico de Análises")
+    if not banco_de_dados:
+        print("(vazio)")
+    for numero, registro in enumerate(banco_de_dados, 1):
+        print("Análise", numero, "-", "Risco:", registro[0], "-", registro[1], "gatilho(s)")
+    print("\n" + "*" * 40)
+    
