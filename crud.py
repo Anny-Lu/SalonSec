@@ -112,3 +112,8 @@ def atualizar():
     banco_de_dados[numero - 1][0] = novo_risco
     print("Análise atualizada com sucesso.")
     print("\n" + "*" * 40)
+
+def excluir():
+    if not banco_de_dados:
+        print("Lista vazia. Não há análises para excluir.")
+        return
