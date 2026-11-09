@@ -117,3 +117,10 @@ def excluir():
     if not banco_de_dados:
         print("Lista vazia. Não há análises para excluir.")
         return
+    numero = escolher("Número da análise para excluir: ")
+    if numero is None:
+        print("Essa análise não existe.")
+        return
+    banco_de_dados.pop(numero - 1)
+    print("Análise excluída com sucesso.")
+    print("\n" + "*" * 40)
