@@ -1,0 +1,41 @@
+import re
+
+PALAVRAS_CHAVE = [
+    ["nome", "baixo"], ["cargo", "baixo"], ["cpf", "alto"], ["salario", "alto"],
+    ["bancario", "alto"], ["conta bancaria", "alto"], ["setor", "baixo"],
+    ["despesa", "medio"], ["orcamento", "medio"], ["faturamento", "alto"],
+    ["software", "baixo"], ["mensagem de erro", "baixo"], ["servidor", "alto"],
+    ["codigo-fonte", "alto"], ["codigo fonte", "alto"], ["senha", "alto"],
+    ["credencial", "alto"], ["token", "alto"], ["api key", "alto"],
+    ["chave de api", "alto"], ["fornecedor", "baixo"], ["contrato", "medio"],
+    ["valor do contrato", "alto"], ["clausula", "alto"], ["projeto", "medio"],
+    ["cronograma", "medio"], ["produto nao lancado", "alto"], ["lancamento", "alto"],
+    ["estrategia", "alto"], ["plano de expansao", "alto"], ["meta de vendas", "alto"],
+    ["concorrente", "alto"],
+]
+
+OCTETO = r"(?:25[0-5]|2[0-4]\d|1?\d?\d)"
+
+PADROES = [
+    ["CPF", r"\b\d{3}\.?\d{3}\.?\d{3}-?\d{2}\b", "alto"],
+    ["Cartão", r"\b(?:\d{4}[ -]?){3}\d{4}\b", "alto"],
+    ["IP", r"\bip\b", "alto"],
+    ["Endereço IP", r"\b(?:" + OCTETO + r"\.){3}" + OCTETO + r"\b", "alto"],
+    ["Banco", r"\bbanco\b(?!\s+de\s+dados)", "alto"],
+    ["Chave de API", r"\b(?:sk|pk)[-][a-z0-9-]{16,}\b|\bakia[a-z0-9]{16}\b|\bghp_[a-z0-9]{20,}\b", "alto"],
+    ["Senha informada", r"\b(?:senha|password|pwd)\s*[:=]\s*\S+", "alto"],
+    ["Agência", r"\bagencia\s*:?\s*\d{3,5}", "alto"],
+    ["Conta", r"\bconta\s*(?:corrente\s*)?:?\s*\d{4,}", "alto"],
+    ["Número de contrato", r"\bcontrato\D{0,12}\d{3,}", "medio"],
+    ["Valor em R$", r"r\$\s*\d[\d.,]*", "medio"],
+]
+
+MENSAGENS = {
+    "BAIXO": "Sem risco identificado. Pode continuar.",
+    "MEDIO": "Existem dados internos. Revise antes de usar.",
+    "ALTO": "Tem dados sensíveis. Não compartilhe com IA pública.",
+}
+
+COM_ACENTO = "áàãâéêíóõôúç"
+SEM_ACENTO = "aaaaeeiooouc"
+banco_de_dados = []
