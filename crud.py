@@ -52,3 +52,30 @@ def analisar():
         else:
             texto_sem_acento += letra
     texto = texto_sem_acento
+
+
+gatilhos = []
+riscos = []
+    
+    for palavra, risco in PALAVRAS_CHAVE:
+        if re.search(r"\b" + re.escape(palavra) + r"\b", texto):
+            gatilhos.append(palavra)
+            riscos.append(risco)
+
+    for nome, regex, risco in PADROES:
+        if re.search(regex, texto):
+            gatilhos.append(nome)
+            riscos.append(risco)
+
+    if "alto" in riscos:
+        risco_final = "ALTO"
+    elif "medio" in riscos:
+        risco_final = "MEDIO"
+    else:
+        risco_final = "BAIXO"
+
+    print("Risco final:", risco_final)
+    print("Gatilhos:", ", ".join(gatilhos) if gatilhos else "nenhum")
+    print(MENSAGENS[risco_final])
+    banco_de_dados.append([risco_final, len(gatilhos), gatilhos])
+    print("\n" + "*" * 40)
