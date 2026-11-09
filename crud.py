@@ -51,7 +51,7 @@ def analisar():
             texto_sem_acento += SEM_ACENTO[posicao]
         else:
             texto_sem_acento += letra
-     texto = texto_sem_acento
+    texto = texto_sem_acento
 
 
     gatilhos = []
@@ -92,9 +92,8 @@ def listar():
 
 def escolher(mensagem):
     escolha = input(mensagem)
-if escolha.isdigit() and 1 <= int(escolha) <=
-len(banco_de_dados):
-    return int(escolha)
+    if escolha.isdigit() and 1 <= int(escolha) <= len(banco_de_dados): 
+       return int(escolha) 
     return None 
 
 def atualizar():
