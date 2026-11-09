@@ -39,3 +39,16 @@ MENSAGENS = {
 COM_ACENTO = "áàãâéêíóõôúç"
 SEM_ACENTO = "aaaaeeiooouc"
 banco_de_dados = []
+
+def analisar():
+    texto = input("Cole o seu texto: ")
+    texto = texto.lower()
+    
+    texto_sem_acento = ""
+    for letra in texto:
+        posicao = COM_ACENTO.find(letra)
+        if posicao != -1:
+            texto_sem_acento += SEM_ACENTO[posicao]
+        else:
+            texto_sem_acento += letra
+    texto = texto_sem_acento
