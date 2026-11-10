@@ -84,11 +84,11 @@ def analisar():
 def listar():
     print("Histórico de Análises")
     if not banco_de_dados:
-        print("(vazio)")
+        print("(vazio)") 
 
     for numero, registro in enumerate(banco_de_dados, 1):
         print("Análise", numero, "-", "Risco:", registro[0], "-", registro[1], "gatilho(s)")    
-    print("\n" + "*" * 40)
+    print("\n" + "*" * 40) 
 
 def escolher(mensagem):
     escolha = input(mensagem)
