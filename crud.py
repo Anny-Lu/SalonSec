@@ -94,7 +94,7 @@ def escolher(mensagem):
     escolha = input(mensagem)
     if escolha.isdigit() and 1 <= int(escolha) <= len(banco_de_dados): 
        return int(escolha) 
-    return None 
+    return None
 
 def atualizar():
     if not banco_de_dados:
