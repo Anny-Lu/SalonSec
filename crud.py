@@ -1,6 +1,6 @@
 import re
 
-PALAVRAS_CHAVE = [
+palavras_chaves = [
     ["nome", "baixo"], ["cargo", "baixo"], ["cpf", "alto"], ["salario", "alto"],
     ["bancario", "alto"], ["conta bancaria", "alto"], ["setor", "baixo"],
     ["despesa", "medio"], ["orcamento", "medio"], ["faturamento", "alto"],
@@ -14,13 +14,13 @@ PALAVRAS_CHAVE = [
     ["concorrente", "alto"],
 ]
 
-OCTETO = r"(?:25[0-5]|2[0-4]\d|1?\d?\d)"
+octeto = r"(?:25[0-5]|2[0-4]\d|1?\d?\d)"
 
-PADROES = [
+padroes = [
     ["CPF", r"\b\d{3}\.?\d{3}\.?\d{3}-?\d{2}\b", "alto"],
     ["Cartão", r"\b(?:\d{4}[ -]?){3}\d{4}\b", "alto"],
     ["IP", r"\bip\b", "alto"],
-    ["Endereço IP", r"\b(?:" + OCTETO + r"\.){3}" + OCTETO + r"\b", "alto"],
+    ["Endereço IP", r"\b(?:" + octeto + r"\.){3}" + octeto + r"\b", "alto"],
     ["Banco", r"\bbanco\b(?!\s+de\s+dados)", "alto"],
     ["Chave de API", r"\b(?:sk|pk)[-][a-z0-9-]{16,}\b|\bakia[a-z0-9]{16}\b|\bghp_[a-z0-9]{20,}\b", "alto"],
     ["Senha informada", r"\b(?:senha|password|pwd)\s*[:=]\s*\S+", "alto"],
@@ -30,14 +30,14 @@ PADROES = [
     ["Valor em R$", r"r\$\s*\d[\d.,]*", "medio"],
 ]
 
-MENSAGENS = {
+mensagens = {
     "BAIXO": "Sem risco identificado. Pode continuar.",
     "MEDIO": "Existem dados internos. Revise antes de usar.",
     "ALTO": "Tem dados sensíveis. Não compartilhe com IA pública.",
 }
 
-COM_ACENTO = "áàãâéêíóõôúç"
-SEM_ACENTO = "aaaaeeiooouc"
+com_acento = "áàãâéêíóõôúç"
+sem_acento = "aaaaeeiooouc"
 banco_de_dados = []
 
 def analisar():
@@ -46,7 +46,7 @@ def analisar():
     
     texto_sem_acento = ""
     for letra in texto:
-        posicao = COM_ACENTO.find(letra)
+        posicao = com_acento.find(letra)
         if posicao != -1:
             texto_sem_acento += SEM_ACENTO[posicao]
         else:
@@ -57,12 +57,12 @@ def analisar():
     gatilhos = []
     riscos = []
     
-    for palavra, risco in PALAVRAS_CHAVE:
+    for palavra, risco in palavras_chaves:
         if re.search(r"\b" + re.escape(palavra) + r"\b", texto):
             gatilhos.append(palavra)
             riscos.append(risco)
 
-    for nome, regex, risco in PADROES:
+    for nome, regex, risco in padroes:
         if re.search(regex, texto):
             gatilhos.append(nome)
             riscos.append(risco)
@@ -76,7 +76,7 @@ def analisar():
 
     print("Risco final:", risco_final)
     print("Gatilhos:", ", ".join(gatilhos) if gatilhos else "nenhum")
-    print(MENSAGENS[risco_final])
+    print(mensagens[risco_final])
     
     banco_de_dados.append([risco_final, len(gatilhos), gatilhos])
     print("\n" + "*" * 40)
@@ -105,7 +105,7 @@ def atualizar():
         print("Essa análise não existe.")
         return
     novo_risco = input("Novo risco (BAIXO, MEDIO, ALTO): ").upper()
-    if novo_risco not in MENSAGENS:
+    if novo_risco not in mensagens:
         print("Risco inválido.")
         return
     banco_de_dados[numero - 1][0] = novo_risco
