@@ -48,7 +48,7 @@ def analisar():
     for letra in texto:
         posicao = com_acento.find(letra)
         if posicao != -1:
-            texto_sem_acento += SEM_ACENTO[posicao]
+            texto_sem_acento += sem_acento[posicao]
         else:
             texto_sem_acento += letra
     texto = texto_sem_acento
