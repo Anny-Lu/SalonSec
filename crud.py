@@ -41,9 +41,44 @@ sem_acento = "aaaaeeiooouc"
 banco_de_dados = []
 
 def analisar():
-    texto = input("Cole o seu texto: ")
+    print("\nComo deseja enviar o conteúdo?")
+    print("1 - Colar texto")
+    print("2 - Ler arquivo .txt")
+
+    forma = input("Escolha uma opção: ")
+
+    if forma == "1":
+        texto = input("Cole o seu texto: ")
+
+    elif forma == "2":
+        caminho = input("Digite o caminho do arquivo .txt: ")
+
+        if not caminho.lower().endswith(".txt"):
+            print("Formato inválido. Escolha um arquivo .txt.")
+            return
+
+        try:
+            with open(caminho, "r", encoding="utf-8") as arquivo:
+                texto = arquivo.read()
+
+        except FileNotFoundError:
+            print("Arquivo não encontrado. Verifique o caminho.")
+            return
+
+        except UnicodeDecodeError:
+            print("Não foi possível ler o arquivo. Verifique a codificação.")
+            return
+
+        if not texto.strip():
+            print("O arquivo está vazio.")
+            return
+
+    else:
+        print("Opção inválida.")
+        return
+
     texto = texto.lower()
-    
+
     texto_sem_acento = ""
     for letra in texto:
         posicao = com_acento.find(letra)
@@ -53,10 +88,9 @@ def analisar():
             texto_sem_acento += letra
     texto = texto_sem_acento
 
-
     gatilhos = []
     riscos = []
-    
+
     for palavra, risco in palavras_chaves:
         if re.search(r"\b" + re.escape(palavra) + r"\b", texto):
             gatilhos.append(palavra)
@@ -77,10 +111,10 @@ def analisar():
     print("Risco final:", risco_final)
     print("Gatilhos:", ", ".join(gatilhos) if gatilhos else "nenhum")
     print(mensagens[risco_final])
-    
+
     banco_de_dados.append([risco_final, len(gatilhos), gatilhos])
     print("\n" + "*" * 40)
-
+    
 def listar():
     print("Histórico de Análises")
     if not banco_de_dados:
