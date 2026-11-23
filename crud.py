@@ -124,7 +124,7 @@ def excluir():
     print("Análise excluída com sucesso.")
     print("\n" + "*" * 40)
 
-    def menu():
+def menu():
     print("\n" + "-" * 40)
     print("Sistema de Análise de Risco para IA")
     print("-" * 40)
