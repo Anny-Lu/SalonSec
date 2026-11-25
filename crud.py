@@ -38,6 +38,7 @@ mensagens = {
 
 com_acento = "áàãâéêíóõôúç"
 sem_acento = "aaaaeeiooouc"
+
 banco_de_dados = []
 
 def analisar():
