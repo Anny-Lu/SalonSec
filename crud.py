@@ -39,43 +39,64 @@ mensagens = {
 com_acento = "áàãâéêíóõôúç"
 sem_acento = "aaaaeeiooouc"
 
-banco_de_dados = []
+ARQUIVO = "historico.txt"
+
+
+def carregar_historico():
+    historico = []
+
+    try:
+        with open(ARQUIVO, "r", encoding="utf-8") as arquivo:
+            for linha in arquivo:
+                partes = linha.rstrip("\n").split("\t", 2)
+
+                if len(partes) == 3:
+                    risco = partes[0]
+                    quantidade = int(partes[1])
+
+                    if partes[2] == "-":
+                        gatilhos = []
+                    else:
+                        gatilhos = partes[2].split(";")
+
+                    historico.append([risco, quantidade, gatilhos])
+
+    except FileNotFoundError:
+        with open(ARQUIVO, "w", encoding="utf-8"):
+            pass
+
+    except (ValueError, OSError):
+        print("Erro ao ler o histórico de análises.")
+
+    return historico
+
+
+def salvar_historico(historico):
+    try:
+        with open(ARQUIVO, "w", encoding="utf-8") as arquivo:
+            for registro in historico:
+                risco = registro[0]
+                quantidade = registro[1]
+
+                if registro[2]:
+                    gatilhos = ";".join(registro[2])
+                else:
+                    gatilhos = "-"
+
+                arquivo.write(f"{risco}\t{quantidade}\t{gatilhos}\n")
+
+        return True
+
+    except OSError:
+        print("Não foi possível salvar o histórico.")
+        return False
+
 
 def analisar():
-    print("\nComo deseja enviar o conteúdo?")
-    print("1 - Colar texto")
-    print("2 - Ler arquivo .txt")
+    texto = input("\nCole o seu texto para análise: ")
 
-    forma = input("Escolha uma opção: ")
-
-    if forma == "1":
-        texto = input("Cole o seu texto: ")
-
-    elif forma == "2":
-        caminho = input("Digite o caminho do arquivo .txt: ")
-
-        if not caminho.lower().endswith(".txt"):
-            print("Formato inválido. Escolha um arquivo .txt.")
-            return
-
-        try:
-            with open(caminho, "r", encoding="utf-8") as arquivo:
-                texto = arquivo.read()
-
-        except FileNotFoundError:
-            print("Arquivo não encontrado. Verifique o caminho.")
-            return
-
-        except UnicodeDecodeError:
-            print("Não foi possível ler o arquivo. Verifique a codificação.")
-            return
-
-        if not texto.strip():
-            print("O arquivo está vazio.")
-            return
-
-    else:
-        print("Opção inválida.")
+    if not texto.strip():
+        print("O texto está vazio.")
         return
 
     texto = texto.lower()
@@ -87,6 +108,7 @@ def analisar():
             texto_sem_acento += sem_acento[posicao]
         else:
             texto_sem_acento += letra
+
     texto = texto_sem_acento
 
     gatilhos = []
@@ -113,51 +135,91 @@ def analisar():
     print("Gatilhos:", ", ".join(gatilhos) if gatilhos else "nenhum")
     print(mensagens[risco_final])
 
-    banco_de_dados.append([risco_final, len(gatilhos), gatilhos])
+    historico = carregar_historico()
+    historico.append([risco_final, len(gatilhos), gatilhos])
+
+    if salvar_historico(historico):
+        print("Análise salva no histórico.")
+
     print("\n" + "*" * 40)
-    
+
+
 def listar():
-    print("Histórico de Análises")
-    if not banco_de_dados:
-        print("(vazio)") 
+    historico = carregar_historico()
 
-    for numero, registro in enumerate(banco_de_dados, 1):
-        print("Análise", numero, "-", "Risco:", registro[0], "-", registro[1], "gatilho(s)")    
+    print("Histórico de Análises")
+
+    if not historico:
+        print("(vazio)")
+        print("\n" + "*" * 40)
+        return
+
+    for numero, registro in enumerate(historico, 1):
+        print(
+            "Análise", numero,
+            "-", "Risco:", registro[0],
+            "-", registro[1], "gatilho(s)"
+        )
+
     print("\n" + "*" * 40)
 
-def escolher(mensagem):
+
+def escolher(mensagem, historico):
     escolha = input(mensagem)
-    if escolha.isdigit() and 1 <= int(escolha) <= len(banco_de_dados): 
-       return int(escolha) 
+
+    if escolha.isdigit() and 1 <= int(escolha) <= len(historico):
+        return int(escolha)
+
     return None
 
+
 def atualizar():
-    if not banco_de_dados:
+    historico = carregar_historico()
+
+    if not historico:
         print("Lista vazia. Não há análises para atualizar.")
         return
-    numero = escolher("Número da análise: ")
+
+    numero = escolher("Número da análise: ", historico)
+
     if numero is None:
         print("Essa análise não existe.")
         return
+
     novo_risco = input("Novo risco (BAIXO, MEDIO, ALTO): ").upper()
+
     if novo_risco not in mensagens:
         print("Risco inválido.")
         return
-    banco_de_dados[numero - 1][0] = novo_risco
-    print("Análise atualizada com sucesso.")
+
+    historico[numero - 1][0] = novo_risco
+
+    if salvar_historico(historico):
+        print("Análise atualizada com sucesso.")
+
     print("\n" + "*" * 40)
 
+
 def excluir():
-    if not banco_de_dados:
+    historico = carregar_historico()
+
+    if not historico:
         print("Lista vazia. Não há análises para excluir.")
         return
-    numero = escolher("Número da análise para excluir: ")
+
+    numero = escolher("Número da análise para excluir: ", historico)
+
     if numero is None:
         print("Essa análise não existe.")
         return
-    banco_de_dados.pop(numero - 1)
-    print("Análise excluída com sucesso.")
+
+    historico.pop(numero - 1)
+
+    if salvar_historico(historico):
+        print("Análise excluída com sucesso.")
+
     print("\n" + "*" * 40)
+
 
 def menu():
     print("\n" + "-" * 40)
